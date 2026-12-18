@@ -1,0 +1,256 @@
+{
+  "tracks": [
+    {
+      "id": 1,
+      "title": "日光回声",
+      "artist": "KAIRO",
+      "genre": "旋律浩室",
+      "bpm": 112,
+      "duration": 68,
+      "cover": "poster:0",
+      "audioUrl": null
+    },
+    {
+      "id": 2,
+      "title": "蓝色脉冲",
+      "artist": "Luma",
+      "genre": "缓拍电子",
+      "bpm": 94,
+      "duration": 81,
+      "cover": "./images/pic1.jpg",
+      "audioUrl": null
+    },
+    {
+      "id": 3,
+      "title": "月光引力",
+      "artist": "NOIR",
+      "genre": "深度电子",
+      "bpm": 128,
+      "duration": 60,
+      "cover": "./images/pic6.jpg",
+      "audioUrl": null
+    },
+    {
+      "id": 4,
+      "title": "太阳雨",
+      "artist": "Aster",
+      "genre": "有机浩室",
+      "bpm": 116,
+      "duration": 66,
+      "cover": "art:3",
+      "audioUrl": null
+    },
+    {
+      "id": 5,
+      "title": "走进松林",
+      "artist": "Sen",
+      "genre": "氛围音乐",
+      "bpm": 76,
+      "duration": 101,
+      "cover": "art:4",
+      "audioUrl": null
+    },
+    {
+      "id": 6,
+      "title": "夜行列车",
+      "artist": "KAIRO",
+      "genre": "科技舞曲",
+      "bpm": 132,
+      "duration": 58,
+      "cover": "art:5",
+      "audioUrl": null
+    },
+    {
+      "id": 7,
+      "title": "零度地平线",
+      "artist": "Luma",
+      "genre": "氛围音乐",
+      "bpm": 86,
+      "duration": 89,
+      "cover": "./images/pic2.jpg",
+      "audioUrl": null
+    },
+    {
+      "id": 8,
+      "title": "花期",
+      "artist": "Miro",
+      "genre": "梦幻电子",
+      "bpm": 102,
+      "duration": 75,
+      "cover": "art:7",
+      "audioUrl": null
+    },
+    {
+      "id": 9,
+      "title": "漫步月球",
+      "artist": "Aster",
+      "genre": "电子乐",
+      "bpm": 92,
+      "duration": 83,
+      "cover": "art:8",
+      "audioUrl": null
+    }
+  ],
+  "artists": [
+    {
+      "id": 1,
+      "name": "KAIRO",
+      "cover": "./images/pic7.jpg"
+    },
+    {
+      "id": 2,
+      "name": "Luma",
+      "cover": "./images/pic1.jpg"
+    },
+    {
+      "id": 3,
+      "name": "NOIR",
+      "cover": "./images/pic3.jpg"
+    },
+    {
+      "id": 4,
+      "name": "Aster",
+      "cover": "./images/pic4.jpg"
+    },
+    {
+      "id": 5,
+      "name": "Sen",
+      "cover": "./images/pic2.jpg"
+    },
+    {
+      "id": 6,
+      "name": "Miro",
+      "cover": "./images/pic5.jpg"
+    }
+  ],
+  "playlists": [
+    {
+      "id": 1,
+      "title": "微醺节拍，给耳朵放个假",
+      "cover": "./images/pic4.jpg",
+      "categories": ["轻松日常"],
+      "trackIds": [8, 2, 9, 4]
+    },
+    {
+      "id": 2,
+      "title": "复古随身听｜重回磁带年代",
+      "cover": "poster:1",
+      "categories": ["节奏控", "运动"],
+      "trackIds": [1, 9, 4, 8, 3]
+    },
+    {
+      "id": 3,
+      "title": "现场感拉满的电子派对",
+      "cover": "./images/pic3.jpg",
+      "categories": ["运动", "节奏控"],
+      "trackIds": [6, 3, 1, 4]
+    },
+    {
+      "id": 4,
+      "title": "在森林里，安静地听",
+      "cover": "art:4",
+      "categories": ["专注", "轻松日常"],
+      "trackIds": [5, 7, 2, 9]
+    },
+    {
+      "id": 5,
+      "title": "霓虹夜行 · 城市漫游指南",
+      "cover": "art:5",
+      "categories": ["夜晚", "节奏控"],
+      "trackIds": [6, 2, 3, 7, 1]
+    },
+    {
+      "id": 6,
+      "title": "在家听一场午后音乐会",
+      "cover": "./images/pic9.jpg",
+      "categories": ["轻松日常", "专注"],
+      "trackIds": [9, 2, 4, 5]
+    },
+    {
+      "id": 7,
+      "title": "放大音量，跟着鼓点出发",
+      "cover": "./images/pic6.jpg",
+      "categories": ["运动", "夜晚"],
+      "trackIds": [3, 6, 4, 1]
+    },
+    {
+      "id": 8,
+      "title": "一杯咖啡的专注时间",
+      "cover": "./images/pic2.jpg",
+      "categories": ["专注"],
+      "trackIds": [7, 5, 9, 8, 2]
+    },
+    {
+      "id": 9,
+      "title": "耳机里的独处时刻",
+      "cover": "poster:0",
+      "categories": ["夜晚", "专注"],
+      "trackIds": [2, 8, 7, 9]
+    },
+    {
+      "id": 10,
+      "title": "让合成器说话",
+      "cover": "poster:2",
+      "categories": ["节奏控", "轻松日常"],
+      "trackIds": [4, 6, 3, 8, 1]
+    },
+    {
+      "id": 11,
+      "title": "一朵花开的时间",
+      "cover": "art:7",
+      "categories": ["轻松日常", "夜晚"],
+      "trackIds": [8, 4, 2, 5]
+    },
+    {
+      "id": 12,
+      "title": "夜色温柔，适合慢慢走",
+      "cover": "art:0",
+      "categories": ["夜晚"],
+      "trackIds": [2, 5, 9, 7]
+    },
+    {
+      "id": 13,
+      "title": "电子乐的高光瞬间",
+      "cover": "./images/pic8.jpg",
+      "categories": ["节奏控", "运动"],
+      "trackIds": [6, 1, 8, 3]
+    },
+    {
+      "id": 14,
+      "title": "清晨跑步的第一公里",
+      "cover": "art:3",
+      "categories": ["运动"],
+      "trackIds": [4, 1, 3, 6]
+    },
+    {
+      "id": 15,
+      "title": "留白 · 沉浸式背景音乐",
+      "cover": "./images/pic1.jpg",
+      "categories": ["专注"],
+      "trackIds": [7, 2, 5, 8]
+    }
+  ],
+  "features": [
+    {
+      "title": "戴上耳机",
+      "description": "给耳朵留一段独处的时间",
+      "playlistId": 9,
+      "image": "./images/posters.png",
+      "position": 0
+    },
+    {
+      "title": "磁带回放",
+      "description": "让复古节拍回到今天",
+      "playlistId": 2,
+      "image": "./images/posters.png",
+      "position": 50
+    },
+    {
+      "title": "合成器之夜",
+      "description": "从第一个音符开始摇摆",
+      "playlistId": 10,
+      "image": "./images/posters.png",
+      "position": 100
+    }
+  ]
+}
