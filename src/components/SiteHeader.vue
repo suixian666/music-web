@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { tracks, artists, playlists, page, go, select, dialog, features } from '../library'
+import { authUser, displayName, avatarInitial, isLoggedIn, logout } from '../auth'
 
 const nav = computed(() => ({
   home: '首页',
@@ -79,6 +80,16 @@ function randomSong() {
           </button>
           <small v-if="!results.length">没有匹配的结果</small>
         </div>
+      </div>
+      <a v-if="!isLoggedIn" class="account-link" href="#login" @click.prevent="go('login')">
+        <Icon name="user" />登录
+      </a>
+      <div v-else class="account-session">
+        <span class="account-chip" :title="displayName">
+          <span class="account-avatar" aria-hidden="true">{{ avatarInitial }}</span>
+          <span class="account-name">{{ displayName }}</span>
+        </span>
+        <button type="button" class="account-logout" @click="logout">退出登录</button>
       </div>
       <button title="最近浏览" @click="dialog = '最近浏览'"><Icon name="history" /></button>
       <button class="primary" @click="randomSong" :disabled="!tracks.length">

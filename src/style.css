@@ -2,12 +2,15 @@
   box-sizing: border-box;
 }
 :root {
-  --accent: #d94e16;
-  --hover: #b23a0b;
-  --soft: #fff4ee;
+  --accent: #dc1f2e;
+  --hover: #b51220;
+  --soft: #fff1f2;
   --ink: #171b1a;
   --gray: #707070;
-  --footer: 88px;
+  --queue-width: clamp(320px, 26vw, 390px);
+  --dock-height: 78px;
+  --dock-bottom: 18px;
+  --dock-space: calc(var(--dock-height) + var(--dock-bottom) + 16px);
 }
 body {
   margin: 0;
@@ -16,7 +19,6 @@ body {
     15px/1.5 Arial,
     'Microsoft YaHei',
     sans-serif;
-  padding-bottom: var(--footer);
   min-width: 980px;
 }
 button,
@@ -67,7 +69,6 @@ nav,
 .dock,
 #identity,
 .controls,
-.progress,
 #tools,
 .row,
 .toolbar,
@@ -417,13 +418,6 @@ h2 {
 .row .fav {
   padding: 6px;
 }
-.row .fav svg {
-  width: 18px;
-}
-.fav.active svg,
-#heart.active svg {
-  fill: currentColor;
-}
 #singles .fav {
   position: absolute;
   right: 0;
@@ -515,81 +509,6 @@ h2 {
 .person .art {
   border-radius: 50%;
 }
-footer {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: #fffffffa;
-  z-index: 9;
-  border-top: 1px solid #e8ebe8;
-  box-shadow: 0 -6px 25px #0e423408;
-  backdrop-filter: blur(20px);
-}
-.dock {
-  height: var(--footer);
-  justify-content: space-between;
-}
-#identity {
-  gap: 14px;
-  width: 26%;
-}
-#songName {
-  font-weight: 600;
-}
-#songName small {
-  font-weight: 400;
-}
-#mini {
-  width: 56px;
-  border-radius: 7px;
-  overflow: hidden;
-  flex: none;
-}
-#heart {
-  margin-left: 5px;
-}
-#heart svg {
-  width: 20px;
-}
-#center {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 42%;
-}
-.controls {
-  justify-content: center;
-  gap: 28px;
-}
-#play {
-  background: var(--accent);
-  color: white;
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-}
-#play svg {
-  width: 19px;
-}
-.progress {
-  gap: 13px;
-  font-size: 12px;
-  margin-top: 3px;
-  color: #777f79;
-  font-variant-numeric: tabular-nums;
-}
-#tools {
-  gap: 18px;
-}
-#vol {
-  width: 6vw;
-  max-width: 92px;
-  height: 4px;
-  accent-color: var(--accent);
-  cursor: pointer;
-  margin: 0 5px 0 -9px;
-}
 #page,
 #lab {
   min-height: calc(100vh - 210px);
@@ -663,105 +582,6 @@ dialog {
 dialog::backdrop {
   background: #0d211f66;
 }
-#focus {
-  position: fixed;
-  inset: 0 0 var(--footer);
-  z-index: 8;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9vw;
-  background: #fafafa;
-}
-#collapse {
-  position: absolute;
-  top: 5%;
-  left: 5%;
-  padding: 10px;
-}
-#collapse svg {
-  width: 32px;
-  height: 32px;
-}
-#turntable {
-  width: min(40vw, 60vh);
-  position: relative;
-}
-.record {
-  width: 100%;
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background:
-    repeating-radial-gradient(#fff1 0 1px, #1112 1px 3px),
-    conic-gradient(#141515, #343537, #0c1012, #343535, #101215, #393b3c, #0f1113);
-  box-shadow:
-    0 20px 40px #133f3638,
-    0 0 0 12px #fff6;
-}
-.record .art {
-  width: 61%;
-  border-radius: 50%;
-  animation: spin 30s linear infinite paused;
-}
-.record:after {
-  content: '';
-  position: absolute;
-  width: 4%;
-  aspect-ratio: 1;
-  background: #fff;
-  border: 3px solid #262a29;
-  border-radius: 50%;
-}
-#arm {
-  position: absolute;
-  top: -6%;
-  right: 4%;
-  width: 3%;
-  height: 46%;
-  background: linear-gradient(90deg, #666, #efefef, #aaa);
-  transform-origin: 50% 0;
-  transform: rotate(-13deg);
-  border-radius: 15px;
-  transition: transform 0.7s ease;
-  box-shadow: 5px 5px 10px #0004;
-}
-#arm:before,
-#arm:after {
-  content: '';
-  position: absolute;
-  width: 320%;
-  left: -110%;
-  border-radius: 50%;
-  aspect-ratio: 1;
-  background: #303736;
-  border: 3px solid #aaa;
-}
-#arm:after {
-  width: 180%;
-  height: 21%;
-  left: -65%;
-  bottom: -8%;
-  border-radius: 6px;
-}
-#trackinfo {
-  width: 33vw;
-}
-#trackinfo h2 {
-  text-align: left;
-  letter-spacing: 0.01em;
-  font-size: 40px;
-}
-#trackinfo p {
-  color: #696969;
-}
-#related .songArt {
-  width: 42px;
-}
-#related .row {
-  border-color: #0001;
-}
 #intro {
   position: fixed;
   inset: 0;
@@ -769,27 +589,32 @@ dialog::backdrop {
   z-index: 15;
   display: grid;
   place-items: center;
-  text-align: center;
+}
+.intro-note {
+  width: 144px;
+  height: 144px;
+  animation: note-in 0.48s cubic-bezier(0.2, 0.85, 0.3, 1.25);
+}
+@keyframes note-in {
+  from {
+    opacity: 0;
+    transform: scale(0.72) rotate(-12deg);
+  }
 }
 #meter {
-  height: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  margin: 14px 0;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
 }
-#meter i {
-  width: 4px;
-  height: 26px;
-  background: var(--accent);
-  border-radius: 9px;
+#meter svg {
+  grid-area: 1 / 1;
 }
-#skip {
-  position: absolute;
-  bottom: 6vh;
-  right: 5vw;
-  color: #696969;
+.intro-wave {
+  width: 272px;
+  height: 272px;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
 }
 @keyframes spin {
   to {
@@ -818,9 +643,6 @@ dialog::backdrop {
   }
   #playlists {
     padding-bottom: 18px;
-  }
-  :root {
-    --footer: 78px;
   }
 }
 @media (max-width: 1150px) {
@@ -934,7 +756,13 @@ dialog::backdrop {
 }
 
 #app:has(footer) {
-  padding-bottom: 12px;
+  padding-bottom: var(--dock-space);
+}
+@media (max-height: 760px) {
+  :root {
+    --dock-height: 70px;
+    --dock-bottom: 14px;
+  }
 }
 #home #carousel {
   cursor: grab;
@@ -999,41 +827,11 @@ dialog::backdrop {
 #talent {
   background: #fff;
 }
-#turntable {
-  aspect-ratio: 1;
-}
-.record {
-  position: absolute;
-  inset: 0;
-}
-.record .art {
-  animation-play-state: running;
-}
-#arm {
-  transform: rotate(-13deg);
-}
-.isPlaying #arm {
-  transform: rotate(21deg);
-}
-#trackinfo h3 {
-  margin-top: 42px;
-  font-size: 16px;
-}
-#trackinfo {
-  animation: rise 0.4s ease-out;
-}
-#trackinfo p {
-  margin: 12px 0;
-  color: var(--gray);
-}
 input[type='range'] {
   accent-color: var(--accent);
   cursor: pointer;
 }
-.progress input {
-  flex: 1;
-  height: 4px;
-}
+
 button:disabled {
   opacity: 0.45;
   cursor: default;
@@ -1053,25 +851,17 @@ button:disabled {
   opacity: 0;
   background: var(--accent);
 }
-#meter {
-  height: 72px;
-}
-#meter i {
-  height: 58px;
-  width: 5px;
-}
 header,
 dialog[open],
-footer,
 #singles {
   animation: rise 0.42s ease-out;
 }
 .opening-leave-active {
-  transition: clip-path 0.5s ease-in-out;
-  clip-path: inset(0);
+  transition: transform 0.65s cubic-bezier(0.76, 0, 0.24, 1);
+  pointer-events: none;
 }
 .opening-leave-to {
-  clip-path: inset(0 0 100% 0);
+  transform: translateY(-100%);
 }
 .focus-enter-active,
 .focus-leave-active {
@@ -1081,18 +871,6 @@ footer,
 .focus-enter-from,
 .focus-leave-to {
   clip-path: circle(0% at 12% 100%);
-}
-.disc-enter-active,
-.disc-leave-active {
-  transition: all 0.58s cubic-bezier(0.24, 0.8, 0.26, 1);
-}
-.disc-enter-from {
-  transform: translate(45%, -40%) rotate(65deg);
-  opacity: 0;
-}
-.disc-leave-to {
-  transform: translate(-55%, 40%) rotate(-55deg);
-  opacity: 0;
 }
 .page-enter-active {
   animation: rise 0.32s ease-out;
